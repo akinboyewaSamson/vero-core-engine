@@ -3,8 +3,9 @@ use crate::types::{Proposal, VoteConfiguration};
 
 const SCALING_FACTOR_BPS: u128 = 10_000;
 
-/// Strict precision quorum verification algorithm preventing integer truncation anomalies
-/// Equation applied: (accumulated_weight * 10,000) >= (total_voting_power * quorum_threshold_bps)
+/// Strict precision quorum verification algorithm preventing integer truncation anomalies.
+/// Multiplies before dividing to prevent rounding/truncation bugs.
+/// Inequality: (accumulated_weight * 10,000) >= (total_voting_power * quorum_threshold_bps)
 pub fn check_strict_quorum(accumulated_weight: u128, config: VoteConfiguration) -> bool {
     if config.total_voting_power == 0 {
         return false;
