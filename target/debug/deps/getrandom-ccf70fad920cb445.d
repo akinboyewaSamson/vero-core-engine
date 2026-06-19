@@ -1,0 +1,11 @@
+/home/semicolon/GrantFox/vero-core-engine/vero-core-engine/target/debug/deps/getrandom-ccf70fad920cb445.d: /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/lib.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/error.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/util.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/error_impls.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/util_libc.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/use_file.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/linux_android.rs
+
+/home/semicolon/GrantFox/vero-core-engine/vero-core-engine/target/debug/deps/libgetrandom-ccf70fad920cb445.rmeta: /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/lib.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/error.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/util.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/error_impls.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/util_libc.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/use_file.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/linux_android.rs
+
+/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/lib.rs:
+/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/error.rs:
+/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/util.rs:
+/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/error_impls.rs:
+/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/util_libc.rs:
+/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/use_file.rs:
+/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.11/src/linux_android.rs:

@@ -3,3 +3,7 @@ resolver = "2"
 members = [
     "engine-core",
 ]
+
+[workspace.dependencies]
+soroban-sdk = "20.5.0"
+stellar-xdr = { version = "=20.0.1", features = ["arbitrary"] }
