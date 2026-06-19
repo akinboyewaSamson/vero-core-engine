@@ -1,0 +1,1 @@
+/home/semicolon/GrantFox/vero-core-engine/vero-core-engine/target/wasm32v1-none/release/vero_core_engine.wasm: /home/semicolon/GrantFox/vero-core-engine/vero-core-engine/engine-core/src/lib.rs /home/semicolon/GrantFox/vero-core-engine/vero-core-engine/engine-core/src/types.rs

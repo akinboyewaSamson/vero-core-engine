@@ -1,9 +1,0 @@
-/home/semicolon/GrantFox/vero-core-engine/vero-core-engine/target/debug/deps/thiserror-3e3815c9ec6950f1.d: /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/lib.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/aserror.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/display.rs
-
-/home/semicolon/GrantFox/vero-core-engine/vero-core-engine/target/debug/deps/libthiserror-3e3815c9ec6950f1.rlib: /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/lib.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/aserror.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/display.rs
-
-/home/semicolon/GrantFox/vero-core-engine/vero-core-engine/target/debug/deps/libthiserror-3e3815c9ec6950f1.rmeta: /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/lib.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/aserror.rs /home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/display.rs
-
-/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/lib.rs:
-/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/aserror.rs:
-/home/semicolon/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.55/src/display.rs:

@@ -1,39 +1,47 @@
-use soroban_sdk::{Env, Address, Vec, Bytes};
-use crate::types::{Proposal, VoteConfiguration};
+use soroban_sdk::{Env, Address, Symbol, Vec};
+use crate::types::{SpendProposal, TreasuryConfig};
 
-const SCALING_FACTOR_BPS: u128 = 10_000;
+const TREASURY_CONFIG_KEY: Symbol = Symbol::from_str("TREAS_CONF");
 
-/// Strict precision quorum verification algorithm preventing integer truncation anomalies.
-/// Multiplies before dividing to prevent rounding/truncation bugs.
-/// Inequality: (accumulated_weight * 10,000) >= (total_voting_power * quorum_threshold_bps)
-pub fn check_strict_quorum(accumulated_weight: u128, config: VoteConfiguration) -> bool {
-    if config.total_voting_power == 0 {
-        return false;
-    }
-    let scaled_accumulated = accumulated_weight.checked_mul(SCALING_FACTOR_BPS);
-    let scaled_threshold = config.total_voting_power.checked_mul(config.quorum_threshold_bps as u128);
+pub fn init_treasury_config(env: &Env, budget_cap: i128) {
+    let config = TreasuryConfig {
+        budget_cap,
+        current_spent: 0,
+    };
+    env.storage().instance().set(&TREASURY_CONFIG_KEY, &config);
+}
+
+pub fn vote_and_execute_spend(
+    env: Env, 
+    proposer: Address, 
+    proposal: SpendProposal, 
+    voters: Vec<Address>,
+    threshold: u32
+) {
+    proposer.require_auth();
     
-    match (scaled_accumulated, scaled_threshold) {
-        (Some(accumulated), Some(threshold)) => accumulated >= threshold,
-        _ => panic!("Fixed point multiplication overflow error"),
+    let mut config: TreasuryConfig = env.storage().instance().get(&TREASURY_CONFIG_KEY)
+        .unwrap_or_else(|| panic!("Treasury not initialized"));
+        
+    if config.current_spent + proposal.amount > config.budget_cap {
+        panic!("Spend exceeds budget cap allocation rules");
     }
-}
 
-pub fn propose(_env: Env, _proposal: Proposal) -> u32 {
-    1
-}
-
-pub fn approve(env: Env, _signer: Address, _proposal_id: u32) {
-    env.events().publish(("governance", "vote_cast"), true);
-}
-
-pub fn execute(env: Env, _proposal_id: u32) -> Proposal {
-    Proposal {
-        id: 0,
-        proposer: env.current_contract_address(),
-        description: Bytes::new(&env),
-        approvals: Vec::new(&env),
-        execution_ledger: 0,
-        executed: false,
+    let mut valid_votes = 0;
+    for voter in voters.iter() {
+        voter.require_auth();
+        valid_votes += 1;
     }
+
+    if valid_votes < threshold {
+        panic!("Insufficient signatures for treasury spend approval");
+    }
+
+    config.current_spent += proposal.amount;
+    env.storage().instance().set(&TREASURY_CONFIG_KEY, &config);
+
+    env.events().publish(
+        (Symbol::from_str("treasury_spend"), proposal.recipient),
+        proposal.amount,
+    );
 }
