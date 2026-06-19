@@ -1,16 +1,14 @@
-use soroban_sdk::{Env, Address, Vec};
+use soroban_sdk::{Env, Address, Vec, Bytes};
 use crate::types::{Proposal, VoteConfiguration};
 
 const SCALING_FACTOR_BPS: u128 = 10_000;
 
-pub fn check_strict_quorum(
-    accumulated_weight: u128, 
-    config: VoteConfiguration
-) -> bool {
+/// Strict precision quorum verification algorithm preventing integer truncation anomalies
+/// Equation applied: (accumulated_weight * 10,000) >= (total_voting_power * quorum_threshold_bps)
+pub fn check_strict_quorum(accumulated_weight: u128, config: VoteConfiguration) -> bool {
     if config.total_voting_power == 0 {
         return false;
     }
-    
     let scaled_accumulated = accumulated_weight.checked_mul(SCALING_FACTOR_BPS);
     let scaled_threshold = config.total_voting_power.checked_mul(config.quorum_threshold_bps as u128);
     
@@ -29,11 +27,10 @@ pub fn approve(env: Env, _signer: Address, _proposal_id: u32) {
 }
 
 pub fn execute(env: Env, _proposal_id: u32) -> Proposal {
-    // Return a valid empty shell object to comply with return type constraints
     Proposal {
         id: 0,
         proposer: env.current_contract_address(),
-        description: soroban_sdk::Bytes::new(&env),
+        description: Bytes::new(&env),
         approvals: Vec::new(&env),
         execution_ledger: 0,
         executed: false,

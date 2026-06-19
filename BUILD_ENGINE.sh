@@ -1,8 +1,6 @@
 #!/bin/bash
 set -e
-
 COMMAND=$1
-
 case "$COMMAND" in
     scaffold)
         echo "✓ Environment scaffolded successfully."

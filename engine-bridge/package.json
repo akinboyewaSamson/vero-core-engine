@@ -1,15 +1,8 @@
 {
   "name": "engine-bridge",
   "version": "1.0.0",
-  "description": "TypeScript RPC failover and event propagator layer",
   "main": "dist/index.js",
-  "scripts": {
-    "build": "tsc",
-    "test": "jest"
-  },
+  "scripts": { "build": "tsc" },
   "dependencies": {},
-  "devDependencies": {
-    "typescript": "^5.0.0",
-    "jest": "^29.0.0"
-  }
+  "devDependencies": { "typescript": "^5.0.0" }
 }

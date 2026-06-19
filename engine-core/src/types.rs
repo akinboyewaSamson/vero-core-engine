@@ -29,5 +29,5 @@ pub enum BreakerState {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct VoteConfiguration {
     pub total_voting_power: u128,
-    pub quorum_threshold_bps: u32,
+    pub quorum_threshold_bps: u32, // Stored in Basis Points (e.g., 6667 for 66.67%)
 }
