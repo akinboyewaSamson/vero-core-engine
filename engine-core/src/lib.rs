@@ -4,13 +4,16 @@ pub mod audit;
 pub mod governance;
 pub mod circuit_breaker;
 
+#[cfg(test)] 
+mod governance_test;
+
 use soroban_sdk::{contract, contractimpl, Env, Address, Bytes, BytesN};
 use types::{StateCommitment, Proposal};
 
 #[contract]
 pub struct VeroCoreEngine;
 
-#[contract]impl
+#[contractimpl]
 impl VeroCoreEngine {
     pub fn validate_transition(env: Env, commitment: StateCommitment, payload: Bytes) {
         audit::validate_transition(env, commitment, payload);
