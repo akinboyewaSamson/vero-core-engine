@@ -10,6 +10,7 @@ use soroban_sdk::{contract, contractimpl, Env, Address, Vec, Symbol, token};
 
 const BUDGET_CAP: i128 = 10_000_000_000; 
 const TIME_LOCK_LEDGERS: u32 = 720;       
+const VOTING_WINDOW_LEDGERS: u32 = 14400; // Enforced constraint: ~24-hour block height window
 
 #[contract]
 pub struct Governance;
@@ -19,7 +20,6 @@ impl Governance {
     pub fn propose(env: Env, proposer: Address, action: ProposalAction) -> u64 {
         proposer.require_auth();
 
-        // Fixed pattern matching for tuple variant
         if let ProposalAction::TreasurySpend(_, amount, _) = &action {
             if *amount <= 0 {
                 panic!("Spend amount must be positive");
@@ -29,6 +29,7 @@ impl Governance {
             }
         }
 
+        let current_ledger = env.ledger().sequence();
         let mut proposal_id: u64 = env.storage().instance().get(&Symbol::new(&env, "prop_id")).unwrap_or(0);
         proposal_id += 1;
         env.storage().instance().set(&Symbol::new(&env, "prop_id"), &proposal_id);
@@ -37,7 +38,8 @@ impl Governance {
             id: proposal_id,
             action,
             approvals: 0,
-            creation_ledger: env.ledger().sequence(),
+            creation_ledger: current_ledger,
+            voting_deadline: current_ledger + VOTING_WINDOW_LEDGERS, // Calculated voting deadline
             executed: false,
         };
 
@@ -60,8 +62,13 @@ impl Governance {
             panic!("Proposal already executed");
         }
 
+        // Technical Requirement: Block height time bound check
+        let current_ledger = env.ledger().sequence();
+        if current_ledger > proposal.voting_deadline {
+            panic!("Voting window has closed for this proposal");
+        }
+
         let vote_key = (Symbol::new(&env, "voted"), proposal_id, signer.clone());
-        
         if env.storage().temporary().has(&vote_key) {
             panic!("Signer has already approved this proposal");
         }
@@ -88,7 +95,6 @@ impl Governance {
             panic!("Proposal is still inside the time-lock window");
         }
 
-        // Fixed pattern matching for tuple variant execution
         match &proposal.action {
             ProposalAction::TreasurySpend(to, amount, asset) => {
                 let token_client = token::Client::new(&env, asset);

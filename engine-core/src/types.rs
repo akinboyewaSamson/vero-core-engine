@@ -4,7 +4,7 @@ use soroban_sdk::{contracttype, Address};
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum ProposalAction {
     GenericContractCall,
-    TreasurySpend(Address, i128, Address), // Tuple layout: (to, amount, asset)
+    TreasurySpend(Address, i128, Address),
 }
 
 #[contracttype]
@@ -14,5 +14,6 @@ pub struct Proposal {
     pub action: ProposalAction,
     pub approvals: u32,
     pub creation_ledger: u32,
+    pub voting_deadline: u32, // Added: The ledger sequence when voting strictly closes
     pub executed: bool,
 }
